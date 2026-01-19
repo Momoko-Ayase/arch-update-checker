@@ -1,0 +1,17 @@
+[Unit]
+Description=Run Arch Linux Update Checker every 10 minutes
+
+[Timer]
+# 每小时运行一次
+# OnCalendar=hourly
+# 启动后5分钟也运行一次（错过的运行会被补上）
+# OnBootSec=5min
+# 随机延迟最多5分钟，避免所有用户同时请求
+# RandomizedDelaySec=1min
+# 持久化：如果错过了计划时间，下次启动时补上
+# Persistent=true
+
+OnCalendar=*-*-* *:00/10:00
+
+[Install]
+WantedBy=timers.target
